@@ -1,0 +1,346 @@
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/public/index.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap"
+    rel="stylesheet" />
+  <title>Клуб четырех коней</title>
+  <script>
+    class Player extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: "open" });
+      }
+
+      connectedCallback() {
+        const name = this.getAttribute("name");
+        const src = this.getAttribute("src");
+        this.shadowRoot.innerHTML = `
+            <style>
+              :host {
+                display: flex;
+                flex-direction: column;
+                padding-inline: 37px;
+                font-family: "Golos Text", sans-serif;
+                font-optical-sizing: auto;
+                font-style: normal;
+                text-align: center;
+                & .title {
+                  font-size: 24px;
+                  font-weight: 600;
+                  line-height: 120%;
+                }
+                & .description {
+                  font-size: 20px;
+                  line-height: 120%;
+                  opacity: 0.6;
+                }
+                & button {
+                  display: inline-grid;
+                  place-items: center;
+                  border: 1px solid #3057A2;
+                  background: white;
+                  color: #3057A2;
+                  height: 35px;
+                  font-weight: 500;
+                  font-size:16px;
+                  border-radius: 17.5px;
+                  padding-inline: 12px;
+                  height: 35px;
+                  &:hover {
+                    background: #3057A2;
+                    color: white;
+                  }
+                }
+              }
+            </style>
+            <img
+              src="${src}"
+            />
+            <figcaption>
+              <p class="title">${name}</p>
+              <p class="dexcription">
+                Чемпион мира по шахматам
+              </p>
+              <button>Подробнее</button>
+            </figcaption>
+          `;
+      }
+    }
+    customElements.define("player-card", Player);
+  </script>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const hiddenElements = document.querySelectorAll(".hidden");
+      console.log(hiddenElements);
+      hiddenElements.forEach((el) => observer.observe(el));
+    });
+  </script>
+</head>
+
+<body>
+  <section class="hero">
+    <header class="header">
+      <div class="logo-image">
+        <img src="public/logo-part.svg" class="logo-image" />
+        <img src="public/logo-part.svg" class="logo-image" />
+        <img src="public/logo-part.svg" class="logo-image" />
+        <img src="public/logo-part.svg" class="logo-image" />
+      </div>
+      <span> Клуб<br />четырех коней </span>
+    </header>
+    <div class="hero-text-block">
+      <div class="hero-title">
+        <span> Превратите<br />уездный город </span><br />
+        <span> в&nbsp;столицу </span><br />
+        <span> земного шара </span>
+      </div>
+      <div class="hero-text">
+        Оплатите взнос на&nbsp;телеграммы для&nbsp;организации<br />Международного
+        васюкинского турнира по&nbsp;шахматам
+      </div>
+      <div class="hero-buttons">
+        <a href="#"><button>Поддержать шахматную мысль</button></a>
+        <a href="#"><button secondary>Подробнее<br />о турнире</button></a>
+      </div>
+    </div>
+    <div class="sun">
+      <svg viewBox="0 0 2 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="1" cy="1" r="1" fill="#FBCE51" />
+      </svg>
+      <img src="/public/sun-text.svg" />
+    </div>
+    <div class="panorama">
+      <img class="king" src="/public/king.png" />
+      <img class="queen" src="/public/queen.png" />
+      <img class="city" src="/public/city.png" />
+      <img class="pawn" src="/public/pawn.png" />
+      <img class="knight" src="/public/knight.png" />
+    </div>
+  </section>
+  <my-marquee-container>
+    <template>
+      <slot name="text"></slot>
+      <slot name="text"></slot>
+    </template>
+    <my-marquee
+      arr="Дело помощи утопающим — дело рук самих утопающих! · Шахматы двигают вперед не только культуру, но и экономику! · Лед тронулся, господа присяжные заседатели! ·">
+    </my-marquee>
+  </my-marquee-container>
+  <section id="support">
+    <div>
+      <span>Чтобы поддержать Международный васюкинский турнир</span>
+      <span>посетите лекцию на тему:</span>
+      <span class="highlight">«Плодотворная дебютная идея»</span>
+    </div>
+    <img src="/public/support.png" />
+  </section>
+  <section id="session">
+    <img id="session-image" src="/public/session.png" />
+    <img id="session-man" src="/public/session-man.png" />
+    <img id="session-big-highlight" class="hidden" src="/public/highlight-big.svg" />
+    <img id="session-hand" src="/public/session-hand.png" />
+    <img id="session-knight" src="/public/session-knight.png" />
+    <img id="session-small-highlight" class="hidden" src="/public/highlight-small.svg" />
+    <div>
+      <div>
+        <span>и Сеанс</span>
+        <span class="highlight">
+          одновременной игры в шахматы на 160 досках
+        </span>
+        <span>гроссмейстера О. Бендера</span>
+      </div>
+      <table class="xl"> 
+        <colgroup>
+          <col />
+          <col />
+        </colgroup>
+        <tbody>
+          <tr>
+            <td>Место проведения:</td>
+            <td>Клуб «Картонажник»</td>
+          </tr>
+          <tr>
+            <td>Дата и время мероприятия:</td>
+            <td>22 июня 1927 г. в 18:00</td>
+          </tr>
+          <tr>
+            <td>Стоимость входных билетов:</td>
+            <td>20 коп.</td>
+          </tr>
+          <tr>
+            <td>Плата за игру:</td>
+            <td>50 коп.</td>
+          </tr>
+          <tr>
+            <td>Взнос на телеграммы:</td>
+            <td>
+              <span class="strikethrough"><span>100 руб.</span></span>
+              21 руб. 16 коп.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="lt-xl"> 
+        <colgroup>
+          <col />
+        </colgroup>
+        <tbody>
+          <tr>
+            <td>
+              <div>Место проведения:</div>
+              <div>Клуб «Картонажник»</div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div>Дата и время мероприятия:</div>
+              <div>22 июня 1927 г. в 18:00</div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div>Стоимость входных билетов:</div>
+              <div>20 коп.</div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div>Плата за игру:</div>
+              <div>50 коп.</div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div>Взнос на телеграммы:</div>
+              <div><span class="strikethrough"><span>100 руб.</span></span>
+                21 руб. 16 коп.</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div>
+      <a
+        href="mailto:imnyash@gmail.com?subject=%D0%A2%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5&body=%D0%9F%D0%B8%D1%81%D1%8C%D0%BC%D0%BE%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE%20%D0%B8%D0%B7%20%D1%82%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F">По всем
+        вопросам обращаться в администрацию к К. Михельсону</a>
+    </div>
+  </section>
+  <section id="stages">
+    <h1>
+      Этапы преображения<br />Васюков 
+      <span>
+        <span>Будущие источники</span>
+        <span>обогащения васюкинцев</span>
+      </span>
+    </h1>
+    <div class="stages">
+      <div class="stage"> Строительство железнодорожной магистрали Москва-Васюки</div>
+      <div class="stage"> Открытие фешенебельной гостиницы «Проходная пешка» и других небоскрёбов</div>
+      <div class="stage"> Поднятие сельского хозяйства в радиусе на тысячу километров: производство овощей, фруктов,
+        икры, шоколадных конфет</div>
+      <div class="stage"> Строительство дворца для турнира</div>
+      <div class="stage"> Размещение гаражей для гостевого автотранспорта</div>
+      <div class="stage"> Постройка сверхмощной радиостанции для передачи всему миру сенсационных результатов</div>
+      <div class="stage"> Создание аэропорта «Большие Васюки» с регулярным отправлением почтовых самолётов и дирижаблей
+        во все концы света, включая Лос-Анжелос и Мельбурн
+        <div class="plane">
+          <img src="/public/plane.png" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="players">
+    <div class="carousel-wrapper">
+      <div id="players-carousel"
+        class="carousel carousel--scroll-markers carousel--scroll-buttons carousel--offscreen-inert" aria-live="polite">
+        <carousel-card>
+          <label>
+            <carousel-button disabled></carousel-button>
+            <input disabled type="radio" name="slider-group" id="radio0" />
+          </label>
+        </carousel-card>
+        <carousel-card>
+          <label>
+            <carousel-button></carousel-button>
+            <input type="radio" name="slider-group" id="radio1" checked />
+          </label>
+          <player-card id="1" name="Хозе-Рауль Капабланка" src="/public/player.png"></player-card>
+        </carousel-card>
+        <carousel-card>
+          <label>
+            <carousel-button></carousel-button>
+            <input type="radio" name="slider-group" id="radio2" />
+          </label>
+          <player-card id="2" name="Хозе-Рауль Капабланка" src="/public/player.png"></player-card>
+        </carousel-card>
+        <carousel-card>
+          <label>
+            <carousel-button></carousel-button>
+            <input type="radio" name="slider-group" id="radio3" />
+          </label>
+          <player-card id="3" name="Хозе-Рауль Капабланка" src="/public/player.png"></player-card>
+        </carousel-card>
+        <carousel-card>
+          <label>
+            <carousel-button></carousel-button>
+            <input type="radio" name="slider-group" id="radio4" />
+          </label>
+          <player-card id="4" name="Хозе-Рауль Капабланка" src="/public/player.png"></player-card>
+        </carousel-card>
+        <carousel-card>
+          <label>
+            <carousel-button></carousel-button>
+            <input type="radio" name="slider-group" id="radio5" />
+          </label>
+          <player-card id="5" name="Хозе-Рауль Капабланка" src="/public/player.png"></player-card>
+        </carousel-card>
+        <carousel-card>
+          <label>
+            <carousel-button></carousel-button>
+            <input type="radio" name="slider-group" id="radio6" />
+          </label>
+          <player-card id="6" name="Хозе-Рауль Капабланка" src="/public/player.png"></player-card>
+        </carousel-card>
+        <carousel-card>
+          <label>
+            <carousel-button disabled></carousel-button>
+            <input disabled type="radio" name="slider-group" id="radiolast" />
+          </label>
+        </carousel-card>
+      </div>
+      <div class="players-header">
+        <h1>Участники турнира</h1>
+        <div class="carousel-buttons">
+          <div></div>
+          <span class="carousel-count">/</span>
+          <div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <my-marquee-container>
+    <my-marquee
+      arr="Дело помощи утопающим — дело рук самих утопающих! · Шахматы двигают вперед не только культуру, но и экономику! · Лед тронулся, господа присяжные заседатели! ·">
+    </my-marquee>
+  </my-marquee-container>
+  <footer>
+    Все персонажи, события и цитаты являются вымышленными и не принадлежат
+    создателям сайта. С подробностями можно познакомиться в главе XXXIV романа
+    Ильи Ильфа и Евгения Петрова «Двенадцать стульев».
+  </footer>
+</body>
+
+</html>
